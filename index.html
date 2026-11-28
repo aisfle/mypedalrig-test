@@ -46,10 +46,7 @@
         .cursor-grab:active, .cursor-grabbing { cursor: grabbing !important; }
 
     
-        [draggable="true"] { cursor: grab !important; }
-        [draggable="true"]:active { cursor: grabbing !important; }
-        .cursor-grab { cursor: grab !important; }
-        .cursor-grabbing { cursor: grabbing !important; }
+
 
  
         @media print {
@@ -794,43 +791,6 @@
     </div>
 </div>
 
-<div id="new-pedal-modal" onclick="closeNewPedalModal()" class="hidden fixed inset-0 bg-[#121316]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 cursor-pointer">
-    <div onclick="event.stopPropagation()" class="bg-[#1C1E24] border border-[#2A2D36] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl overflow-y-auto max-h-[90vh] cursor-default">
-        <div class="flex justify-between items-center border-b border-[#2A2D36] pb-3">
-            <h3 class="text-base font-bold text-[#FFFFFF] flex items-center gap-2">
-                <i class="fa-solid fa-sliders text-[#F15A24]"></i>
-                <span id="np-modal-title"><span data-i18n="title_register_new_pedal">Register new pedal to catalog</span></span>
-            </h3>
-            <button onclick="closeNewPedalModal()" class="text-[#9CA3AF] hover:text-[#FFFFFF] text-sm">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="space-y-2 bg-[#121316] p-3 rounded-xl border border-[#2A2D36]">
-            <label class="text-xs text-[#F15A24] font-bold block font-mono flex items-center gap-1.5">
-                <i class="fa-solid fa-camera"></i> <span data-i18n="lbl_upload_pedal_photo">Upload Pedal Photo (Max 1MB)</span>
-            </label>
-            <div class="flex items-center gap-3">
-                <input type="file" id="np-photo-file" accept="image/*" onchange="handlePedalPhotoUpload(event, 'NEW')" class="text-xs text-[#9CA3AF] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#121316] file:text-[#F15A24] hover:file:bg-[#20232B] cursor-pointer">
-            </div>
-            <div id="np-photo-preview-container" class="hidden pt-2 flex justify-center">
-                <img id="np-photo-preview" src="" alt="Preview" class="h-28 object-contain rounded-lg border border-[#2A2D36]">
-            </div>
-            <p id="np-photo-error" class="hidden text-[11px] text-[#F15A24] font-mono"></p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-1">
-                <label class="text-xs text-[#9CA3AF] block font-mono"><span data-i18n="lbl_pedal_name">Pedal Name *</span></label>
-                <input type="text" id="np-name" placeholder="e.g. OD-2 TURBO OverDrive" class="w-full bg-[#121316] border border-[#2A2D36] rounded-xl px-3 py-2 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#F15A24]">
-            </div>
-            <div class="space-y-1">
-                <label class="text-xs text-[#9CA3AF] block font-mono"><span data-i18n="lbl_brand_manufacturer">Brand / Manufacturer *</span></label>
-                <input type="text" id="np-brand" placeholder="e.g. Boss" class="w-full bg-[#121316] border border-[#2A2D36] rounded-xl px-3 py-2 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#F15A24]">
-            </div>
-        </div>
-</div></div>
-
 <div id="save-fav-modal" onclick="closeSaveFavoriteModal()" class="hidden fixed inset-0 bg-[#121316]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 cursor-pointer">
     <div onclick="event.stopPropagation()" class="bg-[#1C1E24] border border-[#2A2D36] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl cursor-default">
         <div class="flex justify-between items-center border-b border-[#2A2D36] pb-3">
@@ -897,43 +857,6 @@
         </div>
     </div>
 </div>
-
-<div id="new-power-modal" onclick="closeNewPowerSupplyModal()" class="hidden fixed inset-0 bg-[#121316]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 cursor-pointer">
-    <div onclick="event.stopPropagation()" class="bg-[#1C1E24] border border-[#2A2D36] rounded-2xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto cursor-default">
-        <div class="flex justify-between items-center border-b border-[#2A2D36] pb-3">
-            <h3 class="text-base font-bold text-[#FFFFFF] flex items-center gap-2">
-                <i class="fa-solid fa-bolt text-[#00A8CC]"></i> <span data-i18n="title_custom_power_creator">Custom Power Supply Creator</span>
-            </h3>
-            <button onclick="closeNewPowerSupplyModal()" class="text-[#9CA3AF] hover:text-[#FFFFFF] text-sm">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="space-y-2 bg-[#121316] p-3 rounded-xl border border-[#2A2D36]">
-            <label class="text-xs text-[#00A8CC] font-bold block font-mono flex items-center gap-1.5">
-                <i class="fa-solid fa-camera"></i> <span data-i18n="lbl_upload_power_photo">Upload Power Supply Photo (Max 1MB)</span>
-            </label>
-            <div class="flex flex-col gap-2">
-                <input type="file" id="nps-photo-file" accept="image/*" onchange="handlePowerSupplyPhotoUpload(event, 'NEW')" class="text-xs text-[#9CA3AF] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#121316] file:text-[#00A8CC] hover:file:bg-[#20232B] cursor-pointer">
-                <input type="text" id="nps-photo-url" placeholder="Or paste direct image URL (optional)" data-i18n-ph="ph_image_url" class="w-full bg-[#1C1E24] border border-[#2A2D36] rounded-xl px-3 py-1.5 text-xs text-[#FFFFFF] focus:outline-none focus:border-[#00A8CC] font-mono">
-            </div>
-            <div id="nps-photo-preview-container" class="hidden pt-2 flex justify-center">
-                <img id="nps-photo-preview" src="" alt="Preview" class="h-28 object-contain rounded-lg border border-[#2A2D36]">
-            </div>
-            <p id="nps-photo-error" class="hidden text-[11px] text-[#F15A24] font-mono"></p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-1">
-                <label class="text-xs text-[#9CA3AF] block font-mono"><span data-i18n="lbl_brand_manufacturer">Brand / Manufacturer *</span></label>
-                <input type="text" id="nps-brand" placeholder="e.g. Strymon" class="w-full bg-[#121316] border border-[#2A2D36] rounded-xl px-3 py-2 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#00A8CC]">
-            </div>
-            <div class="space-y-1">
-                <label class="text-xs text-[#9CA3AF] block font-mono"><span data-i18n="lbl_model">Model *</span></label>
-                <input type="text" id="nps-model" placeholder="e.g. Zuma" class="w-full bg-[#121316] border border-[#2A2D36] rounded-xl px-3 py-2 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#00A8CC]">
-            </div>
-        </div>
-</div></div>
 
 <div id="edit-manual-modal" onclick="closeEditManualModal()" class="hidden fixed inset-0 bg-[#121316]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 cursor-pointer">
     <div onclick="event.stopPropagation()" class="bg-[#1C1E24] border border-[#2A2D36] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl cursor-default">
@@ -1009,69 +932,6 @@
         </div>
     </div>
 </div>
-
-<div id="master-wishlist-modal" onclick="closeMasterWishlistModal()" class="hidden fixed inset-0 bg-[#121316]/90 backdrop-blur-md z-50 flex items-center justify-center p-4 cursor-pointer">
-    <div onclick="event.stopPropagation()" class="bg-[#1C1E24] border border-[#8B5CF6]/50 rounded-2xl max-w-6xl w-full p-6 space-y-5 shadow-2xl overflow-y-auto max-h-[92vh] cursor-default">
-        <!-- MODAL HEADER -->
-        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[#2A2D36] pb-4">
-            <div>
-                <h3 class="text-lg font-bold text-[#FFFFFF] flex items-center gap-2">
-                    <i class="fa-solid fa-layer-group text-[#8B5CF6]"></i> <span data-i18n="title_pedal_catalog_wishlist">Pedal catalog for wishlist</span>
-                </h3>
-                <p class="text-xs text-[#9CA3AF]">
-                    <span data-i18n="desc_explore_catalog_az">Browse catalog pedals A-Z and add them to your wishlist.</span>
-                </p>
-            </div>
-            <button onclick="closeMasterWishlistModal()" class="text-[#9CA3AF] hover:text-[#FFFFFF] text-lg px-2 py-1 rounded-lg hover:bg-[#20232B] transition-colors self-end sm:self-auto">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <!-- SEARCH AND FILTERS TOOLBAR -->
-        <div class="space-y-3 bg-[#121316] p-4 rounded-xl border border-[#2A2D36]">
-            <div class="flex flex-col sm:flex-row gap-3">
-                <div class="relative flex-1">
-                    <input type="text" id="mw-search" oninput="handleMasterWishlistSearch(this.value)" placeholder="🔍 Search by name, brand, or model..." data-i18n-ph="ph_search_catalog" class="w-full bg-[#1C1E24] text-[#FFFFFF] placeholder-[#9CA3AF]/60 border border-[#2A2D36] focus:border-[#8B5CF6] rounded-xl px-4 py-2.5 text-xs font-mono focus:outline-none transition-all shadow-inner">
-                </div>
-            </div>
-</div></div></div>
-
-<div id="new-wishlist-modal" onclick="closeNewWishlistPedalModal()" class="hidden fixed inset-0 bg-[#121316]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 cursor-pointer">
-    <div onclick="event.stopPropagation()" class="bg-[#1C1E24] border border-[#8B5CF6] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl overflow-y-auto max-h-[90vh] cursor-default">
-        <div class="flex justify-between items-center border-b border-[#2A2D36] pb-3">
-            <h3 class="text-base font-bold text-[#FFFFFF] flex items-center gap-2">
-                <i class="fa-solid fa-gift text-[#8B5CF6]"></i>
-                <span id="nw-modal-title"><span data-i18n="title_add_pedal_to_wishlist">Add pedal to wishlist</span></span>
-            </h3>
-            <button onclick="closeNewWishlistPedalModal()" class="text-[#9CA3AF] hover:text-[#FFFFFF] text-sm">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <div class="space-y-2 bg-[#121316] p-3 rounded-xl border border-[#2A2D36]">
-            <label class="text-xs text-[#8B5CF6] font-bold block font-mono flex items-center gap-1.5">
-                <i class="fa-solid fa-camera"></i> <span data-i18n="lbl_upload_pedal_photo">Upload Pedal Photo (Max 1MB)</span>
-            </label>
-            <div class="flex items-center gap-3">
-                <input type="file" id="nw-photo-file" accept="image/*" onchange="handlePedalPhotoUpload(event, 'WISHLIST_NEW')" class="text-xs text-[#9CA3AF] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#121316] file:text-[#8B5CF6] hover:file:bg-[#20232B] cursor-pointer">
-            </div>
-            <div id="nw-photo-preview-container" class="hidden pt-2 flex justify-center">
-                <img id="nw-photo-preview" src="" alt="Preview" class="h-28 object-contain rounded-lg border border-[#2A2D36]">
-            </div>
-            <p id="nw-photo-error" class="hidden text-[11px] text-[#F15A24] font-mono"></p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-1">
-                <label class="text-xs text-[#9CA3AF] block font-mono"><span data-i18n="lbl_pedal_name">Pedal Name *</span></label>
-                <input type="text" id="nw-name" placeholder="Ej: Bonsai" class="w-full bg-[#121316] border border-[#2A2D36] rounded-xl px-3 py-2 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#8B5CF6]">
-            </div>
-            <div class="space-y-1">
-                <label class="text-xs text-[#9CA3AF] block font-mono"><span data-i18n="lbl_brand_manufacturer">Brand / Manufacturer *</span></label>
-                <input type="text" id="nw-brand" placeholder="e.g. JHS Pedals" class="w-full bg-[#121316] border border-[#2A2D36] rounded-xl px-3 py-2 text-sm text-[#FFFFFF] focus:outline-none focus:border-[#8B5CF6]">
-            </div>
-        </div>
-</div></div>
 
 <div id="image-zoom-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4 animate-fade-in" onclick="closeImageZoomModal(event)">
         <div onclick="event.stopPropagation()" class="bg-[#1C1E24] border border-[#2A2D36] rounded-2xl max-w-lg w-full p-4 relative space-y-3 shadow-2xl cursor-default" onclick="event.stopPropagation()">
@@ -15801,57 +15661,6 @@ function injectCatalogData(dataArray) {
     renderCatalog(currentBrandFilter);
 }
 
-// AUTOMATIC MASTER CATALOG LOADING FROM JSON WITH SAFE FALLBACK
-async function loadMasterCatalogFromJSON() {
-    try {
-        const isInit = localStorage.getItem('pedal_db_initialized');
-        const savedDb = localStorage.getItem('pedal_db');
-        if (isInit && savedDb) {
-            const parsed = JSON.parse(savedDb);
-            if (Array.isArray(parsed)) {
-                injectCatalogData(parsed);
-                return;
-            }
-        }
-        try {
-            const response = await fetch('pedals.json');
-            if (response.ok) {
-                const data = await response.json();
-                if (Array.isArray(data) && data.length > 0) {
-                    injectCatalogData(data);
-                    localStorage.setItem('pedal_db_initialized', 'true');
-                    return;
-                }
-            }
-        } catch (error) {
-            console.warn('Cargando catálogo base de respaldo (pedales).', error);
-        }
-        if (typeof DEFAULT_PEDALS_FALLBACK !== 'undefined' && Array.isArray(DEFAULT_PEDALS_FALLBACK)) {
-            injectCatalogData(DEFAULT_PEDALS_FALLBACK);
-            localStorage.setItem('pedal_db_initialized', 'true');
-        }
-    } catch (error) {
-        console.error('Error al cargar el catálogo maestro:', error);
-    }
-}
-
-// RESTORE FACTORY CATALOG UTILITY
-function restoreFactoryCatalog() {
-    const confirmRestore = confirm("¿Deseas restaurar el catálogo base de pedales? Esto volverá a cargar los pedales de fábrica.");
-    if (confirmRestore) {
-        pushHistory();
-        localStorage.removeItem('pedal_db');
-        selectedPedalIds.clear();
-        injectCatalogData(DEFAULT_PEDALS_FALLBACK);
-        renderBrandFilters();
-        renderCatalog('ALL');
-        renderSignalChain();
-        if (pedalDatabase.length > 0) {
-            inspectPedal(pedalDatabase[0].id);
-        }
-    }
-}
-
 function getPedalPowerAssignment(pedalId) {
     return currentPowerAssignments[pedalId] || { psId: '', outletId: '' };
 }
@@ -16219,18 +16028,6 @@ function checkGlobalElectricalSafety() {
         }
     }
 }
-
-
-
-function clearCatalogSearch() {
-    const input = document.getElementById('catalog-search-input');
-    const clearBtn = document.getElementById('catalog-search-clear-btn');
-    if (input) input.value = '';
-    if (clearBtn) clearBtn.classList.add('hidden');
-    catalogSearchQuery = '';
-    renderCatalog(currentBrandFilter);
-}
-
 function renderCatalog(brandFilter = 'ALL') {
     currentBrandFilter = brandFilter;
     const effectsGrid = document.getElementById('effects-catalog-grid');
@@ -16291,90 +16088,6 @@ function renderCatalog(brandFilter = 'ALL') {
         utilities.forEach(pedal => utilityGrid.appendChild(createPedalCatalogCard(pedal)));
     }
 }
-
-
-
-function togglePedalSelection(pedalId) {
-    if (selectedPedalIds.has(pedalId)) {
-        selectedPedalIds.delete(pedalId);
-    } else {
-        selectedPedalIds.add(pedalId);
-    }
-    renderCatalog(currentBrandFilter);
-}
-
-function toggleSelectAllEffects() {
-    const currentEffects = pedalDatabase.filter(p => {
-        const matchesBrand = currentBrandFilter === 'ALL' || p.brand === currentBrandFilter;
-        const isEffect = !p.category.toLowerCase().includes('utilidad') && !p.category.toLowerCase().includes('utility');
-        return matchesBrand && isEffect;
-    });
-    const allSelected = currentEffects.every(p => selectedPedalIds.has(p.id));
-    if (allSelected) {
-        currentEffects.forEach(p => selectedPedalIds.delete(p.id));
-    } else {
-        currentEffects.forEach(p => selectedPedalIds.add(p.id));
-    }
-    renderCatalog(currentBrandFilter);
-}
-
-function updateBatchDeleteButtonState() {
-    const btnDelete = document.getElementById('btn-delete-selected');
-    const txtDelete = document.getElementById('btn-delete-selected-text');
-    const btnSelectAll = document.getElementById('btn-select-all-effects');
-    const count = selectedPedalIds.size;
-    if (txtDelete) txtDelete.textContent = `Eliminar (${count})`;
-    if (btnDelete) {
-        if (count > 0) {
-            btnDelete.disabled = false;
-            btnDelete.className = "bg-[#F15A24] hover:bg-[#d94d1b] text-[#FFFFFF] border border-[#F15A24] px-3 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer";
-        } else {
-            btnDelete.disabled = true;
-            btnDelete.className = "bg-[#121316] text-[#9CA3AF] border border-[#2A2D36] px-3 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all opacity-50 cursor-not-allowed";
-        }
-    }
-    if (btnSelectAll) {
-        const currentEffects = pedalDatabase.filter(p => {
-            const matchesBrand = currentBrandFilter === 'ALL' || p.brand === currentBrandFilter;
-            const isEffect = !p.category.toLowerCase().includes('utilidad') && !p.category.toLowerCase().includes('utility');
-            return matchesBrand && isEffect;
-        });
-        const allSelected = currentEffects.length > 0 && currentEffects.every(p => selectedPedalIds.has(p.id));
-        if (allSelected) {
-            btnSelectAll.innerHTML = `<i class="fa-solid fa-[#00A8CC] fa-square-check"></i> Deseleccionar Todos`;
-            btnSelectAll.className = "bg-[#00A8CC]/20 text-[#00A8CC] border border-[#00A8CC] px-3 py-1.5 rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all active:scale-95";
-        } else {
-            btnSelectAll.innerHTML = `<i class="fa-solid fa-check-square"></i> Seleccionar Todos`;
-            btnSelectAll.className = "bg-[#121316] hover:bg-[#20232B] text-[#00A8CC] border border-[#00A8CC]/40 px-3 py-1.5 rounded-xl text-xs font-mono font-semibold flex items-center gap-1.5 transition-all active:scale-95";
-        }
-    }
-}
-
-function executeDeleteSelectedPedals() {
-    const count = selectedPedalIds.size;
-    if (count === 0) return;
-    const confirmBatch = confirm(`${currentLang === "en" ? "Are you sure you want to delete the " + count + " selected pedals from the catalog?" : "¿Estás seguro de que deseas eliminar los " + count + " pedales seleccionados del catálogo?"}`);
-    if (!confirmBatch) return;
-    pushHistory();
-    selectedPedalIds.forEach(id => {
-        const idx = pedalDatabase.findIndex(p => p.id === id);
-        if (idx !== -1) pedalDatabase.splice(idx, 1);
-        currentChainIds = currentChainIds.map(cId => cId === id ? 'EMPTY' : cId);
-        delete currentPowerAssignments[id];
-    });
-    selectedPedalIds.clear();
-    saveStateToLocalStorage();
-    renderBrandFilters();
-    renderCategoryFilters();
-    renderCatalog(currentBrandFilter);
-    renderSignalChain();
-    if (pedalDatabase.length > 0) {
-        inspectPedal(pedalDatabase[0].id);
-    } else {
-        renderInspector(null);
-    }
-}
-
 function saveItemNotes(type, id) {
     const textarea = document.getElementById('item-notes-textarea');
     if (!textarea) return;
@@ -18700,36 +18413,6 @@ function generateGroupedOptions(selectedPedalId) {
     return html;
 }
 
-// MODALS & PEDAL EDITING CONTROL
-function openNewPedalModal() {
-    editingPedalId = null;
-    tempPhotoBase64 = null;
-    const titleEl = document.getElementById('np-modal-title');
-    if (titleEl) titleEl.textContent = 'Registrar Nuevo Pedal Personalizado';
-    
-    document.getElementById('np-name').value = '';
-    document.getElementById('np-brand').value = '';
-    document.getElementById('np-mabase').value = '';
-    document.getElementById('np-io-type').value = 'STEREO';
-    document.getElementById('np-category-type').value = 'EFFECT';
-    
-    const catSelect = document.getElementById('np-effect-category');
-    if (catSelect) {
-        catSelect.value = '';
-        catSelect.disabled = false;
-        catSelect.classList.remove('opacity-60', 'cursor-not-allowed', 'bg-[#1A1C23]');
-    }
-    const lockNote = document.getElementById('np-category-lock-note');
-    if (lockNote) lockNote.classList.add('hidden');
-
-    document.getElementById('np-category').value = '';
-    document.getElementById('np-manual-url').value = '';
-    document.getElementById('np-photo-file').value = '';
-    document.getElementById('np-photo-preview-container').classList.add('hidden');
-    document.getElementById('np-photo-error').classList.add('hidden');
-    document.getElementById('new-pedal-modal').classList.remove('hidden');
-}
-
 function openEditPedalModal(id) {
     let pedal = pedalDatabase.find(p => p.id === id);
     if (!pedal && typeof wishlistDatabase !== 'undefined') {
@@ -18796,199 +18479,6 @@ function openEditPedalModal(id) {
     const modal = document.getElementById('custom-equipment-modal');
     if (modal) modal.classList.remove('hidden');
 }
-
-function closeNewPedalModal() {
-    editingPedalId = null;
-    tempPhotoBase64 = null;
-    const catSelect = document.getElementById('np-effect-category');
-    if (catSelect) {
-        catSelect.disabled = false;
-        catSelect.classList.remove('opacity-60', 'cursor-not-allowed', 'bg-[#1A1C23]');
-    }
-    const lockNote = document.getElementById('np-category-lock-note');
-    if (lockNote) lockNote.classList.add('hidden');
-    document.getElementById('new-pedal-modal').classList.add('hidden');
-}
-
-function executeRegisterNewPedal() {
-    const name = document.getElementById('np-name').value.trim();
-    const brand = document.getElementById('np-brand').value.trim();
-    const maBaseInput = document.getElementById('np-mabase').value.trim();
-    const ioType = document.getElementById('np-io-type').value;
-    const categoryType = document.getElementById('np-category-type').value;
-    const categoryDesc = document.getElementById('np-category').value.trim();
-    const selectedEffectCat = document.getElementById('np-effect-category').value;
-    
-    if (!name || !brand) {
-        alert('Por favor completa el Nombre del Pedal y la Marca.');
-        return;
-    }
-    
-    // MANDATORY mA VALIDATION
-    const maBase = parseInt(maBaseInput);
-    if (!maBaseInput || isNaN(maBase) || maBase <= 0) {
-        alert('El consumo en mA es obligatorio. Por favor ingresa un número válido mayor a 0.');
-        return;
-    }
-
-    // MANDATORY CATEGORY VALIDATION
-    if (!selectedEffectCat || selectedEffectCat.trim() === '') {
-        alert('Debes seleccionar una Categoría de Efecto obligatoria.');
-        return;
-    }
-
-    const mainCategory = selectedEffectCat;
-    const finalCategoryString = categoryDesc ? `${mainCategory} / ${categoryDesc}` : mainCategory;
-    const manualUrlInput = document.getElementById('np-manual-url').value.trim();
-    const manualUrl = manualUrlInput !== '' ? manualUrlInput : null;
-    
-    pushHistory();
-    let targetId = editingPedalId;
-    if (editingPedalId) {
-        const index = pedalDatabase.findIndex(p => p.id === editingPedalId);
-        if (index !== -1) {
-            const pedal = pedalDatabase[index];
-            pedal.name = name;
-            pedal.brand = brand;
-            pedal.maBase = maBase;
-            pedal.maWithMargin = Math.round(maBase * 1.3);
-            pedal.isStereo = ioType === 'STEREO';
-            pedal.category = finalCategoryString;
-            pedal.effectCategory = mainCategory;
-            pedal.manualUrl = manualUrl;
-            if (tempPhotoBase64 !== null) {
-                pedal.imageUrl = tempPhotoBase64;
-            }
-        }
-    } else {
-        const newId = `custom-${brand.toLowerCase().replace(/\s+/g, '-')}-${name.toLowerCase().replace(/\s+/g, '-')}-${Date.now()}`;
-        targetId = newId;
-        const newPedal = {
-            id: newId,
-            name,
-            brand,
-            category: finalCategoryString,
-            effectCategory: mainCategory,
-            maBase,
-            maWithMargin: Math.round(maBase * 1.3),
-            powerSource: 'Strymon Zuma / CIOKS 7',
-            isStereo: ioType === 'STEREO',
-            desc: 'Pedal personalizado agregado por el usuario.',
-            manualUrl: manualUrl,
-            imageUrl: tempPhotoBase64 || null,
-            notes: ''
-        };
-        pedalDatabase.push(normalizePedalData(newPedal));
-    }
-    saveStateToLocalStorage();
-    renderBrandFilters();
-    renderCategoryFilters();
-    renderCatalog(currentBrandFilter);
-    renderSignalChain();
-    if (typeof activeInspectorId !== 'undefined' && activeInspectorId) {
-        renderInspector(activeInspectorId);
-    }
-    renderPowerSupplies();
-    closeNewPedalModal();
-}
-
-// MASTER CATALOG MODAL JS LOGIC
-
-
-
-
-
-
-
-
-
-
-
-
-
-function openNewPowerSupplyModal() {
-    tempPowerPhotoBase64 = null;
-    document.getElementById('nps-brand').value = '';
-    document.getElementById('nps-model').value = '';
-    document.getElementById('nps-outlets-count').value = '5';
-    document.getElementById('nps-details').value = '';
-    document.getElementById('nps-manual-url').value = '';
-    const fileInput = document.getElementById('nps-photo-file');
-    if (fileInput) fileInput.value = '';
-    const urlInput = document.getElementById('nps-photo-url');
-    if (urlInput) urlInput.value = '';
-    const previewContainer = document.getElementById('nps-photo-preview-container');
-    if (previewContainer) previewContainer.classList.add('hidden');
-    const errorEl = document.getElementById('nps-photo-error');
-    if (errorEl) errorEl.classList.add('hidden');
-    generateCustomOutletEditors();
-    document.getElementById('new-power-modal').classList.remove('hidden');
-}
-
-function closeNewPowerSupplyModal() {
-    document.getElementById('new-power-modal').classList.add('hidden');
-}
-
-function generateCustomOutletEditors() {
-    const count = parseInt(document.getElementById('nps-outlets-count').value) || 5;
-    const container = document.getElementById('nps-outlets-editor-list');
-    container.innerHTML = '';
-    for (let i = 1; i <= count; i++) {
-        container.innerHTML += `
-            <div class="flex items-center gap-2 text-xs font-mono">
-                <span class="w-16 text-[#9CA3AF]">Salida ${i}:</span>
-                <select id="nps-out-v-${i}" class="bg-[#1C1E24] border border-[#2A2D36] rounded px-2 py-1 text-[#FFFFFF]">
-                    <option value="9V">9V DC</option>
-                    <option value="12V">12V DC</option>
-                    <option value="18V">18V DC</option>
-                </select>
-                <input type="number" id="nps-out-ma-${i}" value="500" placeholder="mA" class="w-24 bg-[#1C1E24] border border-[#2A2D36] rounded px-2 py-1 text-[#FFFFFF]">
-                <span class="text-[#9CA3AF]">mA</span>
-            </div>
-        `;
-    }
-}
-
-function executeRegisterNewPowerSupply() {
-    const brand = document.getElementById('nps-brand').value.trim();
-    const model = document.getElementById('nps-model').value.trim();
-    const count = parseInt(document.getElementById('nps-outlets-count').value) || 5;
-    const details = document.getElementById('nps-details').value.trim();
-    const manualUrlInput = document.getElementById('nps-manual-url').value.trim();
-    const manualUrl = manualUrlInput !== '' ? manualUrlInput : null;
-    const photoUrlInput = document.getElementById('nps-photo-url')?.value?.trim();
-    if (!brand || !model) return;
-    pushHistory();
-    const psId = `ps-custom-${Date.now()}`;
-    const outlets = [];
-    for (let i = 1; i <= count; i++) {
-        const v = document.getElementById(`nps-out-v-${i}`)?.value || '9V';
-        const ma = parseInt(document.getElementById(`nps-out-ma-${i}`)?.value) || 500;
-        outlets.push({
-            id: `${psId}-out-${i}`,
-            label: `${currentLang === "en" ? "Outlet" : "Salida"} ${i}`,
-            voltage: v,
-            maxMa: ma
-        });
-    }
-    const newPs = {
-        id: psId,
-        brand,
-        model,
-        name: `${brand} ${model}`,
-        outlets,
-        details: details || `${count} ${currentLang === "en" ? "custom isolated outlets." : "salidas aisladas personalizadas."}`,
-        manualUrl: manualUrl,
-        imageUrl: tempPowerPhotoBase64 || photoUrlInput || null,
-        notes: ''
-    };
-    powerSuppliesDatabase.push(newPs);
-    saveStateToLocalStorage();
-    renderPowerSupplies();
-    closeNewPowerSupplyModal();
-    inspectPowerSupply(psId);
-}
-
 function promptDeletePedal(pedalId, event) {
     if (event) event.stopPropagation();
     let pedal = pedalDatabase.find(p => p.id === pedalId);
@@ -19238,40 +18728,6 @@ function duplicateFavorite(index, e) {
     renderFavoriteBadges();
     if (typeof renderDashboardStats === 'function') renderDashboardStats();
 }
-
-function duplicateCurrentChain() {
-    const activePedals = currentChainIds.filter(id => id && id !== 'EMPTY');
-    const activePowers = currentChainPowerSupplyIds.filter(id => id && id !== 'EMPTY');
-
-    if (activePedals.length < 2 || activePowers.length < 1) {
-        let msg = currentLang === 'en' ? "⚠️ Cannot copy active chain:\n\n" : "⚠️ No se puede copiar la cadena activa:\n\n";
-        if (activePedals.length < 2) msg += currentLang === 'en' ? "• You must include at least 2 pedals in your chain.\n" : "• Debes incorporar al menos 2 pedales en tu cadena.\n";
-        if (activePowers.length < 1) msg += currentLang === 'en' ? "• You must add at least 1 power supply.\n" : "• Debes agregar al menos 1 fuente de alimentación.\n";
-        alert(msg);
-        return;
-    }
-
-    pushHistory();
-    const copyTag = currentLang === 'en' ? 'Copy' : 'Copia';
-    let newName = `Preset ${favoriteChains.length + 1} (${copyTag})`;
-    favoriteChains.push({
-        name: newName,
-        slots: [...currentChainIds],
-        slotModes: {...chainSlotModes},
-        powerAssignments: JSON.parse(JSON.stringify(currentPowerAssignments)),
-        chainPowerSupplyIds: [...currentChainPowerSupplyIds]
-    });
-    saveStateToLocalStorage();
-    renderFavoriteBadges();
-    if (typeof renderDashboardStats === 'function') renderDashboardStats();
-    const successMsg = currentLang === 'en' ? `Chain 100% duplicated! Created preset "${newName}".` : `¡Cadena duplicada al 100%! Se creó el preset "${newName}".`;
-    alert(successMsg);
-}
-
-function deleteFavorite(index, e) {
-    confirmDeleteFavorite(index, e);
-}
-
 function renderPresetTagFilters() {
     const container = document.getElementById('preset-tag-filters');
     if (!container) return;
@@ -19374,17 +18830,6 @@ function renderFavoriteBadges() {
         `;
     }).join('');
 }
-
-function createNewBlankChain() {
-    pushHistory();
-    currentChainIds = [];
-    chainSlotModes = {};
-    currentPowerAssignments = {};
-    currentChainPowerSupplyIds = [];
-    renderSignalChain();
-    saveStateToLocalStorage();
-}
-
 function exportFullBackup() {
     const backupData = {
         version: "3.0",
@@ -19603,39 +19048,9 @@ function inspectWishlistPedal(idOrObj) {
     activeInspectorId = id;
     renderWishlistInspector(id);
 }
-
-
-
-function removeFromWishlist(id) {
-    pushHistory();
-    wishlistDatabase = wishlistDatabase.filter(p => p.id !== id);
-    saveStateToLocalStorage();
-    renderWishlist(true);
-}
-
 let masterWishlistBrandFilter = 'ALL';
 let masterWishlistCategoryFilter = 'ALL';
 let masterWishlistSearchQuery = '';
-
-function openMasterCatalogWishlistModal() {
-    masterWishlistBrandFilter = 'ALL';
-    masterWishlistCategoryFilter = 'ALL';
-    masterWishlistSearchQuery = '';
-    const searchInput = document.getElementById('mw-search');
-    if (searchInput) searchInput.value = '';
-    
-    renderMasterWishlistBrandFilters();
-    renderMasterWishlistCategoryFilters();
-    renderMasterWishlistCatalog();
-    const modal = document.getElementById('master-wishlist-modal');
-    if (modal) modal.classList.remove('hidden');
-}
-
-function closeMasterWishlistModal() {
-    const modal = document.getElementById('master-wishlist-modal');
-    if (modal) modal.classList.add('hidden');
-}
-
 function renderMasterWishlistBrandFilters() {
     const container = document.getElementById('mw-brand-filters');
     if (!container) return;
@@ -19768,107 +19183,7 @@ function renderMasterWishlistCatalog() {
         `;
     }).join('');
 }
-
-
-function openNewWishlistPedalModal() {
-    tempWishlistPhotoBase64 = null;
-    document.getElementById('nw-name').value = '';
-    document.getElementById('nw-brand').value = '';
-    document.getElementById('nw-mabase').value = '20';
-    document.getElementById('nw-io-type').value = 'STEREO';
-    document.getElementById('nw-category-type').value = 'EFFECT';
-    
-    const catSelect = document.getElementById('nw-effect-category');
-    if (catSelect) catSelect.value = '';
-
-    document.getElementById('nw-category').value = '';
-    document.getElementById('nw-manual-url').value = '';
-    
-    const photoFile = document.getElementById('nw-photo-file');
-    if (photoFile) photoFile.value = '';
-    const previewContainer = document.getElementById('nw-photo-preview-container');
-    if (previewContainer) previewContainer.classList.add('hidden');
-    const errorEl = document.getElementById('nw-photo-error');
-    if (errorEl) errorEl.classList.add('hidden');
-
-    const modal = document.getElementById('new-wishlist-modal');
-    if (modal) modal.classList.remove('hidden');
-}
-
-function closeNewWishlistPedalModal() {
-    const modal = document.getElementById('new-wishlist-modal');
-    if (modal) modal.classList.add('hidden');
-}
-
-function executeRegisterNewWishlistPedal() {
-    const name = document.getElementById('nw-name').value.trim();
-    const brand = document.getElementById('nw-brand').value.trim();
-    const maBaseInput = document.getElementById('nw-mabase').value.trim();
-    const ioType = document.getElementById('nw-io-type').value;
-    const categoryType = document.getElementById('nw-category-type').value;
-    const categoryDesc = document.getElementById('nw-category').value.trim();
-    const selectedEffectCat = document.getElementById('nw-effect-category').value;
-    
-    if (!name || !brand) {
-        alert('Por favor completa el Nombre del Pedal y la Marca.');
-        return;
-    }
-    
-    // MANDATORY mA VALIDATION
-    const maBase = parseInt(maBaseInput);
-    if (!maBaseInput || isNaN(maBase) || maBase <= 0) {
-        alert('El consumo en mA es obligatorio. Por favor ingresa un número válido mayor a 0.');
-        return;
-    }
-
-    // MANDATORY CATEGORY VALIDATION
-    if (!selectedEffectCat || selectedEffectCat.trim() === '') {
-        alert('Debes seleccionar una Categoría de Efecto obligatoria.');
-        return;
-    }
-
-    const mainCategory = selectedEffectCat;
-    const finalCategoryString = categoryDesc ? `${mainCategory} / ${categoryDesc}` : mainCategory;
-    const manualUrlInput = document.getElementById('nw-manual-url').value.trim();
-    const manualUrl = manualUrlInput !== '' ? manualUrlInput : null;
-    
-    const newWishlistId = `wishlist-custom-${Date.now()}`;
-    const newPedal = normalizePedalObject({
-        id: newWishlistId,
-        name,
-        brand,
-        category: finalCategoryString,
-        effectCategory: mainCategory,
-        maBase: maBase,
-        maWithMargin: Math.round(maBase * 1.3),
-        isStereo: ioType === 'STEREO',
-        manualUrl: manualUrl,
-        imageUrl: tempWishlistPhotoBase64 || null,
-        desc: categoryDesc || mainCategory,
-        notes: ''
-    });
-    
-    wishlistDatabase.push(newPedal);
-    saveStateToLocalStorage();
-    renderWishlist(true);
-    closeNewWishlistPedalModal();
-}
-
-// AUTOMATIC ONE-TIME CLEAN MIGRATION FOR V34
-(function autoMigrateV34() {
-    try {
-        const isV34Clean = localStorage.getItem('pedalboard_v34_clean_migrated');
-        if (!isV34Clean) {
-            localStorage.setItem('pedalboard_v34_clean_migrated', 'true');
-            // Remove full factory dump from old pedal_db so user starts clean!
-            localStorage.removeItem('pedal_db');
-            localStorage.removeItem('pedal_db_initialized');
-            if (typeof pedalDatabase !== 'undefined') {
-                pedalDatabase.length = 0;
-            }
-        }
-    } catch(e) {}
-})();
+;
 
 
 // Duplicate loadSavedState removed
@@ -19878,8 +19193,7 @@ function executeRegisterNewWishlistPedal() {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeMasterCatalogModal();
-        closeNewPedalModal();
-        closeNewPowerSupplyModal();
+        closeCustomEquipmentModal();
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
         const activeEl = document.activeElement;
@@ -20207,26 +19521,9 @@ function changeSlotRoute(index, newRoute) {
     renderSignalChain();
     debouncedSaveStateToLocalStorage();
 }
-
-function setParallelMixRatio(ratio) {
-    pushHistory();
-    parallelMixRatio = Number(ratio) || 50;
-    renderSignalChain();
-    saveStateToLocalStorage();
-}
-
 function toggleParallelPhase() {
     pushHistory();
     parallelPhaseInverted = !parallelPhaseInverted;
-    renderSignalChain();
-    saveStateToLocalStorage();
-}
-
-function addParallelSlot(route) {
-    pushHistory();
-    const newIdx = currentChainIds.length;
-    currentChainIds.push('EMPTY');
-    chainSlotRoutes[newIdx] = route || 'ROUTE_A';
     renderSignalChain();
     saveStateToLocalStorage();
 }
