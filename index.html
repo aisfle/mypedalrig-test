@@ -3750,36 +3750,6 @@ function renderTabEmptyInspector(tabName) {
                     </p>
                 </div>`;
         }
-    } else if (tabName === 'collection' || tabName === 'catalog') {
-        if (currentLang === 'en') {
-            container.innerHTML = `
-                <div class="text-center py-8 pb-12 space-y-4 max-w-xs mx-auto">
-                    <div class="w-14 h-14 rounded-2xl bg-[#121316] border border-[#F15A24]/40 flex items-center justify-center mx-auto shadow-inner">
-                        <i class="fa-solid fa-layer-group text-2xl text-[#F15A24]"></i>
-                    </div>
-                    <h3 class="text-sm font-bold text-[#F15A24] text-center">Inventory & Management</h3>
-                    <p class="text-xs text-[#9CA3AF] leading-relaxed text-center">
-                        The dedicated workspace to manage your personal <strong class="text-[#F15A24] font-bold">pedal & power supply collection</strong>. You have two ways to add equipment:<br><br>
-                        • <strong class="text-[#F15A24] font-bold">Master Catalog:</strong> Quickly search and add verified gear.<br><br>
-                        • <strong class="text-[#F15A24] font-bold">Custom Registration:</strong> Add custom or boutique gear manually.<br><br>
-                        From here you can also manage your priorities: add items to your <strong class="text-[#F15A24] font-bold">Wishlist</strong>, mark them as bought to move them to your active collection, or move unused gear to <strong class="text-[#F15A24] font-bold">For Sale</strong>.
-                    </p>
-                </div>`;
-        } else {
-            container.innerHTML = `
-                <div class="text-center py-8 pb-12 space-y-4 max-w-xs mx-auto">
-                    <div class="w-14 h-14 rounded-2xl bg-[#121316] border border-[#F15A24]/40 flex items-center justify-center mx-auto shadow-inner">
-                        <i class="fa-solid fa-layer-group text-2xl text-[#F15A24]"></i>
-                    </div>
-                    <h3 class="text-sm font-bold text-[#F15A24] text-center">Inventario y gestión</h3>
-                    <p class="text-xs text-[#9CA3AF] leading-relaxed text-center">
-                        El espacio dedicado para administrar tu <strong class="text-[#F15A24] font-bold">colección personal</strong> de pedales y fuentes de alimentación. Tenés dos formas de incorporar equipamiento:<br><br>
-                        • <strong class="text-[#F15A24] font-bold">Catálogo general:</strong> Buscá de forma rápida mediante el botón de búsqueda.<br><br>
-                        • <strong class="text-[#F15A24] font-bold">Registro manual:</strong> Si una pieza es muy específica o custom, podés darla de alta a mano.<br><br>
-                        Desde acá también podés gestionar tus prioridades: pasá ítems a tu <strong class="text-[#F15A24] font-bold">Wishlist</strong>, marcalos como comprados para sumarlos a tu inventario activo, o enviálos a la categoría <strong class="text-[#F15A24] font-bold">En venta</strong> aquellos equipos que ya no uses.
-                    </p>
-                </div>`;
-        }
     } else if (tabName === 'chain') {
         if (currentLang === 'en') {
             container.innerHTML = `
@@ -3814,8 +3784,39 @@ function renderTabEmptyInspector(tabName) {
                     </p>
                 </div>`;
         }
+    } else {
+        if (currentLang === 'en') {
+            container.innerHTML = `
+                <div class="text-center py-8 pb-12 space-y-4 max-w-xs mx-auto">
+                    <div class="w-14 h-14 rounded-2xl bg-[#121316] border border-[#F15A24]/40 flex items-center justify-center mx-auto shadow-inner">
+                        <i class="fa-solid fa-layer-group text-2xl text-[#F15A24]"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-[#F15A24] text-center">Inventory & Management</h3>
+                    <p class="text-xs text-[#9CA3AF] leading-relaxed text-center">
+                        The dedicated workspace to manage your personal <strong class="text-[#F15A24] font-bold">pedal & power supply collection</strong>. You have two ways to add equipment:<br><br>
+                        • <strong class="text-[#F15A24] font-bold">Master Catalog:</strong> Quickly search and add verified gear.<br><br>
+                        • <strong class="text-[#F15A24] font-bold">Custom Registration:</strong> Add custom or boutique gear manually.<br><br>
+                        From here you can also manage your priorities: add items to your <strong class="text-[#F15A24] font-bold">Wishlist</strong>, mark them as bought to move them to your active collection, or move unused gear to <strong class="text-[#F15A24] font-bold">For Sale</strong>.
+                    </p>
+                </div>`;
+        } else {
+            container.innerHTML = `
+                <div class="text-center py-8 pb-12 space-y-4 max-w-xs mx-auto">
+                    <div class="w-14 h-14 rounded-2xl bg-[#121316] border border-[#F15A24]/40 flex items-center justify-center mx-auto shadow-inner">
+                        <i class="fa-solid fa-layer-group text-2xl text-[#F15A24]"></i>
+                    </div>
+                    <h3 class="text-sm font-bold text-[#F15A24] text-center">Inventario y gestión</h3>
+                    <p class="text-xs text-[#9CA3AF] leading-relaxed text-center">
+                        El espacio dedicado para administrar tu <strong class="text-[#F15A24] font-bold">colección personal</strong> de pedales y fuentes de alimentación. Tenés dos formas de incorporar equipamiento:<br><br>
+                        • <strong class="text-[#F15A24] font-bold">Catálogo general:</strong> Buscá de forma rápida mediante el botón de búsqueda.<br><br>
+                        • <strong class="text-[#F15A24] font-bold">Registro manual:</strong> Si una pieza es muy específica o custom, podés darla de alta a mano.<br><br>
+                        Desde acá también podés gestionar tus prioridades: pasá ítems a tu <strong class="text-[#F15A24] font-bold">Wishlist</strong>, marcalos como comprados para sumarlos a tu inventario activo, o enviálos a la categoría <strong class="text-[#F15A24] font-bold">En venta</strong> aquellos equipos que ya no uses.
+                    </p>
+                </div>`;
+        }
     }
 }
+
 
 // --- DASHBOARD ANALYTICS (TAB 1) ---
 function renderDashboardStats() {
