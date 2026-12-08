@@ -172,7 +172,7 @@
     <!-- RIGHT BLOCK: ACCOUNT & LANGUAGE TOGGLE -->
     <div class="flex items-stretch gap-1.5 bg-[#121316] border border-[#2A2D36] p-1 rounded-xl shrink-0 w-full sm:w-auto">
         <button id="btn-auth-header" onclick="openAuthModal()" title="Account / Cuenta" class="flex-1 sm:flex-none justify-center items-center bg-[#EAB308] hover:bg-[#CA8A04] text-[#121316] border border-[#EAB308] px-3 py-1.5 rounded-lg font-bold flex gap-1.5 text-[11px] sm:text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 h-full shadow-sm">
-            <i id="auth-header-icon" class="fa-solid fa-user shrink-0"></i> <span id="auth-header-label" class="max-w-[140px] truncate" data-i18n="btn_sign_in">Sign In</span>
+            <i id="auth-header-icon" class="fa-solid fa-user shrink-0"></i><span id="auth-header-dot" class="hidden w-2 h-2 rounded-full bg-[#EAB308] shrink-0"></span> <span id="auth-header-label" class="max-w-[140px] truncate" data-i18n="btn_sign_in">Sign In</span>
         </button>
         <button id="btn-lang-toggle" onclick="toggleLanguage()" title="Switch Language / Cambiar Idioma" class="justify-center items-center bg-[#1C1E24] hover:bg-[#20232B] text-white border border-[#2A2D36] hover:border-[#8B5CF6] focus:border-[#8B5CF6] active:border-[#8B5CF6] px-2 sm:px-2.5 py-1.5 rounded-lg font-bold flex gap-1.5 text-[11px] sm:text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 h-full">
             <i class="fa-solid fa-globe text-[#8B5CF6] shrink-0"></i> <span id="lang-toggle-label" class="font-mono"><span class="text-[#8B5CF6] font-bold">EN</span><span class="text-[#4B5563] mx-0.5">|</span><span class="text-[#6B7280]">ES</span></span>
@@ -20417,19 +20417,28 @@ async function uploadRigImageToStorage(file, folder = 'pedals') {
 function updateAuthUI() {
     const headerBtn = document.getElementById('btn-auth-header');
     const headerIcon = document.getElementById('auth-header-icon');
+    const headerDot = document.getElementById('auth-header-dot');
     const headerLabel = document.getElementById('auth-header-label');
     const loggedInView = document.getElementById('auth-logged-in-view');
     const loggedOutView = document.getElementById('auth-logged-out-view');
     const userEmailEl = document.getElementById('auth-user-email');
 
     if (currentSupabaseUser) {
-        if (headerIcon) headerIcon.className = 'fa-solid fa-cloud shrink-0';
+        if (headerBtn) {
+            headerBtn.className = 'flex-1 sm:flex-none justify-center items-center bg-[#1C1E24] hover:bg-[#20232B] text-[#E5E7EB] hover:text-white border border-[#2A2D36] hover:border-[#EAB308]/50 px-3 py-1.5 rounded-lg font-semibold flex gap-2 text-[11px] sm:text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 h-full';
+        }
+        if (headerIcon) headerIcon.classList.add('hidden');
+        if (headerDot) headerDot.classList.remove('hidden');
         if (headerLabel) headerLabel.textContent = currentSupabaseUser.email || 'Account';
         if (loggedInView) loggedInView.classList.remove('hidden');
         if (loggedOutView) loggedOutView.classList.add('hidden');
         if (userEmailEl) userEmailEl.textContent = currentSupabaseUser.email || '';
     } else {
-        if (headerIcon) headerIcon.className = 'fa-solid fa-user shrink-0';
+        if (headerBtn) {
+            headerBtn.className = 'flex-1 sm:flex-none justify-center items-center bg-[#EAB308] hover:bg-[#CA8A04] text-[#121316] border border-[#EAB308] px-3 py-1.5 rounded-lg font-bold flex gap-1.5 text-[11px] sm:text-xs whitespace-nowrap transition-all active:scale-95 cursor-pointer shrink-0 h-full shadow-sm';
+        }
+        if (headerIcon) headerIcon.classList.remove('hidden');
+        if (headerDot) headerDot.classList.add('hidden');
         if (headerLabel) headerLabel.textContent = t('btn_sign_in', 'Sign In');
         if (loggedInView) loggedInView.classList.add('hidden');
         if (loggedOutView) loggedOutView.classList.remove('hidden');
