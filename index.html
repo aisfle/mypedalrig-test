@@ -4562,9 +4562,9 @@ function renderDashboardStats() {
     const elColVal = document.getElementById('stat-collection-val');
     const elWishVal = document.getElementById('stat-wishlist-val');
     const elSaleVal = document.getElementById('stat-forsale-val');
-    const elRigVal = (document.getElementById('stat-rig-total-val') || null);
+    const elRigVal = document.getElementById('stat-rig-total-val');
 
-    const elFinTotal = (document.getElementById('fin-summary-total') || null);
+    const elFinTotal = document.getElementById('fin-summary-total');
     const elFinPedals = document.getElementById('fin-summary-pedals');
     const elFinPowers = document.getElementById('fin-summary-powers');
     const elFinAvg = document.getElementById('fin-summary-avg');
@@ -5349,7 +5349,7 @@ function openCustomEquipmentModal() {
     generateCemOutletRows();
     const priceEl = document.getElementById('cem-price-usd');
     if (priceEl) priceEl.value = '';
-    const notesEl = (document.getElementById('cem-notes') || null);
+    const notesEl = document.getElementById('cem-notes');
     if (notesEl) notesEl.value = '';
     const manualEl = document.getElementById('cem-manual-url');
     if (manualEl) manualEl.value = '';
@@ -5484,7 +5484,7 @@ function executeSaveCustomEquipment() {
         const model = document.getElementById('cem-pedal-model').value.trim();
         const ma = parseInt(document.getElementById('cem-pedal-ma').value) || 20;
         const category = document.getElementById('cem-pedal-category').value;
-        const notes = (document.getElementById('cem-notes') || null) ? (document.getElementById('cem-notes') || null).value.trim() : '';
+        const notes = document.getElementById('cem-notes') ? document.getElementById('cem-notes').value.trim() : '';
         const manual = document.getElementById('cem-manual-url').value.trim();
 
         if (!brand || !model) {
@@ -5552,7 +5552,7 @@ function executeSaveCustomEquipment() {
         const brand = document.getElementById('cem-power-brand').value.trim();
         const model = document.getElementById('cem-power-model').value.trim();
         const count = parseInt(document.getElementById('cem-power-outlet-count').value) || 5;
-        const notes = (document.getElementById('cem-notes') || null) ? (document.getElementById('cem-notes') || null).value.trim() : '';
+        const notes = document.getElementById('cem-notes') ? document.getElementById('cem-notes').value.trim() : '';
         const manual = document.getElementById('cem-manual-url') ? document.getElementById('cem-manual-url').value.trim() : '';
 
         if (!brand || !model) {
@@ -6181,7 +6181,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 60.0,
     "maSafety": 78.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-bf3.jpg",
     "manualUrl": "https://drive.google.com/file/d/1sLeDrw4ME6jGZdrXvsNsJKn-QjHHTOCF/view?usp=drivesdk",
@@ -6223,7 +6223,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 25.0,
     "maSafety": 32.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-ce2w.jpg",
     "manualUrl": "https://drive.google.com/file/d/1SNohsAoG33hiUxvVzRb4DGlX1CcQusZ3/view?usp=drivesdk",
@@ -6244,7 +6244,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 55.0,
     "maSafety": 71.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-ce5.jpg",
     "manualUrl": "https://drive.google.com/file/d/1SkAwW8tla5tqhfmHkwmmpx5L5v3o7x62/view?usp=drivesdk",
@@ -6265,7 +6265,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 55.0,
     "maSafety": 71.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-ch1.jpg",
     "manualUrl": "https://drive.google.com/file/d/1rDdIhHZHikUifr3ETa-U4OK2xGh0Pw7s/view?usp=drivesdk",
@@ -6307,7 +6307,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 65.0,
     "maSafety": 84.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-dc2w.jpg",
     "manualUrl": "https://drive.google.com/file/d/1iMD1BnN0oFVAzJHV81zCsjsleC9dTg-3/view?usp=drivesdk",
@@ -6328,7 +6328,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 225.0,
     "maSafety": 292.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-dd200.jpg",
     "manualUrl": "https://drive.google.com/file/d/1Ceycu6t4jdxsKED7vXgvVsdZxPi6hx-d/view?usp=drivesdk",
@@ -6370,7 +6370,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 60.0,
     "maSafety": 78.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-dd7.jpg",
     "manualUrl": "https://drive.google.com/file/d/1yqvhxQlZNeJ1pVzyJwKDbIU0TxFwsz9F/view?usp=drivesdk",
@@ -6391,7 +6391,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-dd8.jpg",
     "manualUrl": "https://drive.google.com/file/d/1UesLAogYeLbuyb3dVeevRNCqct2dyX2Q/view?usp=drivesdk",
@@ -6412,7 +6412,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 35.0,
     "maSafety": 45.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-dm2w.jpg",
     "manualUrl": "https://drive.google.com/file/d/1QO6AAWWQHVOcIrqR4QXmiOlio_5LMdCY/view?usp=drivesdk",
@@ -6496,7 +6496,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 170.0,
     "maSafety": 221.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-eq200.jpg",
     "manualUrl": "https://drive.google.com/file/d/1gemu9OoSg5pc9XVdgIvvo-T5fOgZwn5o/view?usp=drivesdk",
@@ -6580,7 +6580,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 160.0,
     "maSafety": 208.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-ir2.jpg",
     "manualUrl": "https://drive.google.com/file/d/1qGVxLouWaA8yqKygfWmgpBBbwcY1TRUW/view?usp=drivesdk",
@@ -6622,7 +6622,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 225.0,
     "maSafety": 292.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-md500.jpg",
     "manualUrl": "https://drive.google.com/file/d/1DnOyBs-81M1FVJ2qDqQJGA68l_UB9wwb/view?usp=drivesdk",
@@ -6643,7 +6643,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 280.0,
     "maSafety": 364.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-ms3.jpg",
     "manualUrl": "https://drive.google.com/file/d/1vyD51flLAPYMDkqX_zpsVUn9FKgwo35U/view?usp=drivesdk",
@@ -6769,8 +6769,8 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 50.0,
     "maSafety": 65.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
-    "outputConfig": "DUAL_MONO_TS",
+    "inputConfig": "MONO_TS",
+    "outputConfig": "MONO_TS",
     "imageUrl": "assets/img/pedales/boss-ph3.jpg",
     "manualUrl": "https://drive.google.com/file/d/1mhayUtLJA4PEFbDfa3k_82UmPRwj9HGI/view?usp=drivesdk",
     "description": "Phaser digital de 4, 8, 10 y 12 etapas con modulaciones ascendentes y descendentes (Rise/Fall).",
@@ -6790,7 +6790,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 65.0,
     "maSafety": 84.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-ps6.jpg",
     "manualUrl": "https://drive.google.com/file/d/1T9LiNFCZ8J9vyBa70MT1O7yvAQemUxOB/view?usp=drivesdk",
@@ -6811,7 +6811,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 95.0,
     "maSafety": 123.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-rc1.jpg",
     "manualUrl": "https://drive.google.com/file/d/1nqRBrEnvfqk2pOj8WUa8Wo9mD_JoWyp-/view?usp=drivesdk",
@@ -6832,7 +6832,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 170.0,
     "maSafety": 221.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-rc5.jpg",
     "manualUrl": "https://drive.google.com/file/d/1WiTTTV1Wt5lAPvXjW8DRxdAjDnkXyPJc/view?usp=drivesdk",
@@ -6853,7 +6853,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 140.0,
     "maSafety": 182.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-re202.jpg",
     "manualUrl": "https://drive.google.com/file/d/1nNYchxDX2ZcuZuDbq-ybYselX1Wst0aK/view?usp=drivesdk",
@@ -6874,7 +6874,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 260.0,
     "maSafety": 338.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-rv200.jpg",
     "manualUrl": "https://drive.google.com/file/d/1gfPfDVlLsH3MNcj64m_8I5TZbpqV8GDn/view?usp=drivesdk",
@@ -6895,7 +6895,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 225.0,
     "maSafety": 292.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-rv500.jpg",
     "manualUrl": "https://drive.google.com/file/d/1TryOMZ8ij2i1dcO4n-_JYJAtnfq0xyPS/view?usp=drivesdk",
@@ -6916,7 +6916,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 95.0,
     "maSafety": 123.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-rv6.jpg",
     "manualUrl": "https://drive.google.com/file/d/1tlE_LJKIKXhWNBSZZOJrfwR6k04MBVrZ/view?usp=drivesdk",
@@ -6958,7 +6958,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 75.0,
     "maSafety": 97.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-sde3.jpg",
     "manualUrl": "https://drive.google.com/file/d/102oVG7KPAhNFjlUfpRJKNwY61ayK0jb1/view?usp=drivesdk",
@@ -6979,7 +6979,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 95.0,
     "maSafety": 123.5,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-sl2.jpg",
     "manualUrl": "https://drive.google.com/file/d/1XcmpRDTaBI9eZq1JcXXeLy9nWcxbPcpW/view?usp=drivesdk",
@@ -7021,7 +7021,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 90.0,
     "maSafety": 117.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/boss-te2.jpg",
     "manualUrl": "https://drive.google.com/file/d/1FIpftLcd-urBUwiZyn3gATLwtxPWt-fm/view?usp=drivesdk",
@@ -7546,7 +7546,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 500.0,
     "maSafety": 650.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/cb-cxm-1978.jpg",
     "manualUrl": "https://static1.squarespace.com/static/622176a9b8d15d57ffbf5700/t/622cbe41144cda6e4173fb9e/1647099460273/CXM+1978_Manual_Pedal_Chase+Bliss.pdf",
@@ -8155,7 +8155,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 80.0,
     "maSafety": 104.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/dba-rooms.jpg",
     "manualUrl": null,
@@ -9121,7 +9121,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 150.0,
     "maSafety": 195.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/ehx-oceans-12.jpg",
     "manualUrl": null,
@@ -9562,7 +9562,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 410.0,
     "maSafety": 533.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/eqd-avalanche-run-v2.jpg",
     "manualUrl": "https://drive.google.com/file/d/15VDkapxi7LLSmHx2wr41L3nMQhLPV0_k/view?usp=drivesdk",
@@ -10907,7 +10907,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maSafety": 54.6,
     "io": "Stereo I/O",
     "inputConfig": "MONO_TS",
-    "outputConfig": "DUAL_MONO_TS",
+    "outputConfig": "STEREO_TRS",
     "imageUrl": "assets/img/pedales/jhs-emperor-v2.jpg",
     "manualUrl": null,
     "description": "Chorus y vibrato analógico BBD con tres formas de onda, tap tempo y salida estéreo.",
@@ -11725,7 +11725,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 200.0,
     "maSafety": 260.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/line6-dl4.jpg",
     "manualUrl": null,
@@ -13090,7 +13090,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 350.0,
     "maSafety": 455.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/obne-beamsplitter-v2.jpg",
     "manualUrl": "https://drive.google.com/file/d/1J9EQFEJIVTf0DiXjPrB4s3nIGkYq_r_c/view?usp=drivesdk",
@@ -13258,7 +13258,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 350.0,
     "maSafety": 455.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/obne-float.jpg",
     "manualUrl": "https://drive.google.com/file/d/1neuA1ggZE8aMybnFO3pRsyBE88x3A9OX/view?usp=drivesdk",
@@ -13952,7 +13952,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maSafety": 325.0,
     "io": "Stereo I/O",
     "inputConfig": "STEREO_TRS",
-    "outputConfig": "DUAL_MONO_TS",
+    "outputConfig": "STEREO_TRS",
     "imageUrl": "assets/img/pedales/strymon-cloudburst.jpg",
     "manualUrl": "https://drive.google.com/file/d/1ILe42e0g9muoPmsWi120Qj8QLbMJ8rsA/view?usp=drivesdk",
     "description": "Reverb ambiental de amplio espacio con generador armónico Ensemble.",
@@ -14392,7 +14392,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-alter-ego-2.jpg",
     "manualUrl": null,
@@ -14413,7 +14413,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-brainwaves.jpg",
     "manualUrl": null,
@@ -14434,7 +14434,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-corona-chorus.jpg",
     "manualUrl": null,
@@ -14476,7 +14476,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-ditto-stereo.jpg",
     "manualUrl": null,
@@ -14497,7 +14497,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-ditto-x2.jpg",
     "manualUrl": null,
@@ -14518,7 +14518,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-flashback-2.jpg",
     "manualUrl": null,
@@ -14539,7 +14539,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 300.0,
     "maSafety": 390.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-flashback-2-x4.jpg",
     "manualUrl": null,
@@ -14560,7 +14560,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-hall-of-fame-2.jpg",
     "manualUrl": null,
@@ -14581,7 +14581,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-helix-phaser.jpg",
     "manualUrl": null,
@@ -14644,7 +14644,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-mimiq-doubler.jpg",
     "manualUrl": null,
@@ -14686,7 +14686,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 600.0,
     "maSafety": 780.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-plethora-x3.jpg",
     "manualUrl": null,
@@ -14707,7 +14707,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 600.0,
     "maSafety": 780.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-plethora-x5.jpg",
     "manualUrl": null,
@@ -14749,7 +14749,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-quintessence-harmony.jpg",
     "manualUrl": null,
@@ -14791,8 +14791,8 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
-    "outputConfig": "DUAL_MONO_TS",
+    "inputConfig": "MONO_TS",
+    "outputConfig": "MONO_TS",
     "imageUrl": "assets/img/pedales/tc-shaker-vibrato.jpg",
     "manualUrl": null,
     "description": "Vibrato de tono verdadero con modo Latch momentáneo y perilla Rise.",
@@ -14854,7 +14854,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/tc-vortex-flanger.jpg",
     "manualUrl": null,
@@ -15127,7 +15127,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 300.0,
     "maSafety": 390.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/wa-lore-mkii.jpg",
     "manualUrl": null,
@@ -15148,7 +15148,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 300.0,
     "maSafety": 390.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/wa-mako-r1-v2.jpg",
     "manualUrl": null,
@@ -15190,7 +15190,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 300.0,
     "maSafety": 390.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/wa-acs1-mkii.jpg",
     "manualUrl": "https://drive.google.com/file/d/1WkImGmSGCTvaKGwf-oosRTKAiHNqa71c/view?usp=drivesdk",
@@ -15652,7 +15652,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 100.0,
     "maSafety": 130.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/wa-julianna.jpg",
     "manualUrl": null,
@@ -15778,7 +15778,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 300.0,
     "maSafety": 390.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/wa-mako-d1-v2.jpg",
     "manualUrl": null,
@@ -15925,7 +15925,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 300.0,
     "maSafety": 390.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/wa-sloeer.jpg",
     "manualUrl": null,
@@ -16009,7 +16009,7 @@ const DEFAULT_PEDALS_FALLBACK = [
     "maDraw": 300.0,
     "maSafety": 390.0,
     "io": "Stereo I/O",
-    "inputConfig": "STEREO_TRS",
+    "inputConfig": "DUAL_MONO_TS",
     "outputConfig": "DUAL_MONO_TS",
     "imageUrl": "assets/img/pedales/wa-xero.jpg",
     "manualUrl": "https://drive.google.com/file/d/1Pj7pVNNrVCgpxF4oFXWIPfty_bK0HBOs/view?usp=drivesdk",
@@ -16905,8 +16905,8 @@ function checkGlobalElectricalSafety() {
 }
 function renderCatalog(brandFilter = 'ALL') {
     currentBrandFilter = brandFilter;
-    const effectsGrid = (document.getElementById('effects-catalog-grid') || null);
-    const utilityGrid = (document.getElementById('utility-catalog-grid') || null);
+    const effectsGrid = document.getElementById('effects-catalog-grid');
+    const utilityGrid = document.getElementById('utility-catalog-grid');
     if (!effectsGrid || !utilityGrid) return;
     effectsGrid.innerHTML = '';
     utilityGrid.innerHTML = '';
@@ -19608,7 +19608,7 @@ function openEditPedalModal(id) {
         }
     }
     
-    const notesEl = (document.getElementById('cem-notes') || null);
+    const notesEl = document.getElementById('cem-notes');
     if (notesEl) notesEl.value = pedal.notes || '';
     
     const manualEl = document.getElementById('cem-manual-url');
@@ -20335,8 +20335,8 @@ function handleMasterWishlistSearch(query) {
 }
 
 function renderMasterWishlistCatalog() {
-    const grid = (document.getElementById('mw-catalog-grid') || null);
-    const counter = (document.getElementById('mw-counter') || null);
+    const grid = document.getElementById('mw-catalog-grid');
+    const counter = document.getElementById('mw-counter');
     if (!grid) return;
 
     const sourceDb = (typeof DEFAULT_PEDALS_FALLBACK !== 'undefined' && DEFAULT_PEDALS_FALLBACK.length > 0) ? DEFAULT_PEDALS_FALLBACK : pedalDatabase;
